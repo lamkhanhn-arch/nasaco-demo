@@ -1,14 +1,54 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
-	"meta": { "title": "NASACO – web demo 1.4.0-rc.1", "author": "NASACO" },
+	"meta": {
+		"title": "NASACO – web demo 1.4.0-rc.2",
+		"author": "NASACO"
+	},
 	"landingPage": "/",
-	"preferredVersions": { "php": "8.2", "wp": "latest" },
-	"features": { "networking": false },
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": false
+	},
 	"login": true,
-	"siteOptions": { "blogname": "NASACO", "blogdescription": "Sức khỏe là chìa khóa của sự thành công", "timezone_string": "Asia/Ho_Chi_Minh", "permalink_structure": "/%postname%/" },
+	"siteOptions": {
+		"blogname": "NASACO",
+		"blogdescription": "Sức khỏe là chìa khóa của sự thành công",
+		"timezone_string": "Asia/Ho_Chi_Minh",
+		"permalink_structure": "/%postname%/",
+		"date_format": "d/m/Y",
+		"time_format": "H:i"
+	},
 	"steps": [
-		{ "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/main/nasaco-core.zip" }, "options": { "activate": true } },
-		{ "step": "installTheme", "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/main/nasaco-theme.zip" }, "options": { "activate": true } },
-		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user(1); $_REQUEST['_wpnonce'] = wp_create_nonce('nasaco_demo_import'); add_filter('wp_redirect', '__return_false'); nasaco_demo_import();" }
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/main/nasaco-core.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/main/nasaco-theme.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user(1); $_REQUEST['_wpnonce'] = wp_create_nonce('nasaco_demo_import'); add_filter('wp_redirect', '__return_false'); nasaco_demo_import();"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $slug => $type ) { $p = get_page_by_path( $slug, OBJECT, $type ); if ( $p ) { wp_delete_post( $p->ID, true ); } } wp_delete_comment( 1, true );"
+		}
 	]
 }

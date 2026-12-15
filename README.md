@@ -1,4 +1,4 @@
-# Web demo NASACO (bản thử 1.4.0-rc.1)
+# Web demo NASACO (bản thử 1.4.0-rc.2)
 
 Mở demo: https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/main/blueprint.json
 
