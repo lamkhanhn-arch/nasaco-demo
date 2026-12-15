@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "NASACO – web demo 1.4.0-rc.2",
+		"title": "NASACO – web demo 1.4.0-rc.3",
 		"author": "NASACO"
 	},
 	"landingPage": "/",
@@ -22,6 +22,10 @@
 		"time_format": "H:i"
 	},
 	"steps": [
+		{
+			"step": "setSiteLanguage",
+			"language": "vi"
+		},
 		{
 			"step": "installPlugin",
 			"pluginData": {
@@ -48,7 +52,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $slug => $type ) { $p = get_page_by_path( $slug, OBJECT, $type ); if ( $p ) { wp_delete_post( $p->ID, true ); } } wp_delete_comment( 1, true );"
+			"code": "<?php require '/wordpress/wp-load.php'; foreach ( array( 1, 2 ) as $pid ) { $p = get_post( $pid ); if ( $p && ! get_post_meta( $pid, '_nasaco_demo', true ) && in_array( $p->post_type, array( 'post', 'page' ), true ) ) { wp_delete_post( $pid, true ); } } foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page', 'chao-moi-nguoi' => 'post', 'trang-mau' => 'page' ) as $slug => $type ) { $p = get_page_by_path( $slug, OBJECT, $type ); if ( $p && ! get_post_meta( $p->ID, '_nasaco_demo', true ) ) { wp_delete_post( $p->ID, true ); } } wp_delete_comment( 1, true ); update_option( 'date_format', 'd/m/Y' ); update_option( 'time_format', 'H:i' );"
 		}
 	]
 }
