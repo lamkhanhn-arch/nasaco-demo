@@ -30,7 +30,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/0e5497b4b25bd16e9e4a47fb308e63748f486cae/nasaco-core.zip"
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/f2941ce50f1d18b92a0175dd200ee60ae3b659ec/nasaco-core.zip"
 			},
 			"options": {
 				"activate": true
@@ -40,7 +40,7 @@
 			"step": "installTheme",
 			"themeData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/0e5497b4b25bd16e9e4a47fb308e63748f486cae/nasaco-theme.zip"
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/f2941ce50f1d18b92a0175dd200ee60ae3b659ec/nasaco-theme.zip"
 			},
 			"options": {
 				"activate": true
