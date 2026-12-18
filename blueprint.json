@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "NASACO – web demo 1.4.0-rc.10",
+		"title": "NASACO – web demo 1.4.0-rc.17",
 		"author": "NASACO"
 	},
 	"landingPage": "/",
@@ -30,7 +30,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/ea8879167c3568f889f4642040b60c3c48bdf489/nasaco-core.zip"
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/72074d4fcb55e777d04c1e2aa165f906e56482df/nasaco-core.zip"
 			},
 			"options": {
 				"activate": true
@@ -40,7 +40,7 @@
 			"step": "installTheme",
 			"themeData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/ea8879167c3568f889f4642040b60c3c48bdf489/nasaco-theme.zip"
+				"url": "https://raw.githubusercontent.com/lamkhanhn-arch/nasaco-demo/72074d4fcb55e777d04c1e2aa165f906e56482df/nasaco-theme.zip"
 			},
 			"options": {
 				"activate": true
